@@ -1,1 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: #F8FAFC; color: #0F172A; font-family: var(--font-inter), sans-serif; }
+::selection { background: #dbeafe; color: #0B192C; }
+.container-shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.section-pad { padding-block: 104px; }
+.eyebrow { color: #1D4ED8; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+.display { font-family: var(--font-jakarta), sans-serif; letter-spacing: -.045em; }
+.glass { background: rgba(255,255,255,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.72); }
+.btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:10px; background:#1D4ED8; color:white; border-radius:999px; padding:14px 20px; font-size:13px; font-weight:700; transition:transform .2s, background .2s, box-shadow .2s; box-shadow:0 10px 25px rgba(29,78,216,.18); }
+.btn-primary:hover { background:#1742b8; transform:translateY(-2px); box-shadow:0 14px 30px rgba(29,78,216,.24); }
+.btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:1px solid #dbe2ea; background:white; color:#0B192C; border-radius:999px; padding:13px 19px; font-size:13px; font-weight:700; transition:all .2s; }
+.btn-secondary:hover { border-color:#1D4ED8; color:#1D4ED8; transform:translateY(-2px); }
+.card { background:white; border:1px solid #e8edf3; border-radius:22px; box-shadow:0 12px 35px rgba(11,25,44,.045); }
+.grid-line { background-image: linear-gradient(rgba(11,25,44,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(11,25,44,.035) 1px, transparent 1px); background-size:36px 36px; }
+input, textarea, select { outline:none; }
+input:focus, textarea:focus, select:focus { border-color:#1D4ED8 !important; box-shadow:0 0 0 3px rgba(29,78,216,.10); }
+@media (max-width: 640px) { .section-pad { padding-block:72px; } .container-shell { width:min(100% - 32px, 1180px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
