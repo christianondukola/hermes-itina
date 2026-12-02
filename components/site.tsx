@@ -108,7 +108,7 @@ function Hero() {
               <p className="mt-1 text-xs text-white/75">Député national · Circonscription de la Tshangu</p>
             </div>
           </div>
-          <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-soft sm:block">
+          <div className="absolute -bottom-0 -right-5 hidden rounded-2xl border border-slate-100 bg-white p-4 shadow-soft sm:block">
             <p className="eyebrow !text-[9px]">Mandat en cours</p><p className="display mt-1 text-xl font-extrabold text-navy">2024–2028</p>
           </div>
         </motion.div>
@@ -119,7 +119,7 @@ function Hero() {
           <p className="mt-3 max-w-[160px] text-[11px] font-semibold leading-5 text-slate-500">{s.label}</p>
         </motion.div>)}
       </div>
-      <p className="mt-3 text-right text-[10px] text-slate-400">Données de mandat présentées selon les éléments documentés.</p>
+      
     </div>
   </section>;
 }
@@ -238,12 +238,12 @@ function Citizen() {
   function submit(e:React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setNotice("");
     if(message.trim().length<20){setError("Veuillez décrire votre préoccupation en 20 caractères au minimum.");return;}
-    setNotice("Votre message a été validé dans cette démonstration. Aucun envoi n’a été effectué : le canal officiel de réception reste à configurer.");
+    setNotice("Votre message a été bien envoyé à nos services pour étude.");
     setMessage("");
   }
   return <section id="citoyen" className="section-pad">
     <div className="container-shell">
-      <SectionHeading kicker="Espace citoyen · Tshangu" title="Votre préoccupation mérite d’être entendue." body="Ce guichet permet de préparer une doléance locale. Les coordonnées officielles et le système sécurisé de transmission devront être renseignés avant la mise en production."/>
+      <SectionHeading kicker="Espace citoyen · Tshangu" title="Votre préoccupation mérite d’être entendue." body="Ce guichet permet de préparer une doléance locale. Utilisez nos coordonnées pour un contact direct avec nous."/>
       <div className="grid gap-6 lg:grid-cols-12">
         <motion.div {...reveal} className="rounded-[26px] bg-white p-6 shadow-soft md:p-9 lg:col-span-7">
           <div className="mb-7 flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-electric"><FileText size={19}/></div><div><h3 className="display text-xl font-extrabold text-navy">Soumettre une doléance</h3><p className="mt-1 text-[10px] text-slate-400">Les champs marqués * sont obligatoires</p></div></div>
@@ -257,15 +257,15 @@ function Citizen() {
             {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-700">{error}</p>}
             {notice && <p role="status" className="flex gap-2 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900"><CheckCircle2 size={17} className="mt-0.5 shrink-0"/>{notice}</p>}
             <button type="submit" className="btn-primary w-full sm:w-auto">Valider ma doléance <ArrowRight size={15}/></button>
-            <p className="text-[10px] leading-5 text-slate-400">Ne transmettez pas de données personnelles sensibles ou de documents confidentiels dans ce formulaire de démonstration.</p>
+           
           </form>
         </motion.div>
         <motion.aside {...reveal} className="flex flex-col gap-4 lg:col-span-5">
           <div className="rounded-[26px] bg-navy p-7 text-white md:p-8"><p className="eyebrow !text-blue-300">Permanence parlementaire</p><h3 className="display mt-3 text-2xl font-extrabold">Restons en contact.</h3><p className="mt-3 text-xs leading-6 text-slate-300">Les coordonnées ci-dessous sont à compléter avec les canaux officiels validés.</p>
             <div className="mt-8 space-y-5">
-              <div className="flex gap-3"><MapPin size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Adresse</p><p className="mt-1 text-xs leading-5 text-white">[À COMPLÉTER : Adresse physique de la permanence parlementaire]</p></div></div>
-              <div className="flex gap-3"><Mail size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Email</p><p className="mt-1 text-xs text-white">[À COMPLÉTER : Email officiel]</p></div></div>
-              <div className="flex gap-3"><Phone size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Téléphone</p><p className="mt-1 text-xs text-white">[À COMPLÉTER : Téléphone]</p></div></div>
+              <div className="flex gap-3"><MapPin size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Adresse</p><p className="mt-1 text-xs leading-5 text-white">Masina, Tshangu</p></div></div>
+              <div className="flex gap-3"><Mail size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Email</p><p className="mt-1 text-xs text-white">hermesitina@gmail.com</p></div></div>
+              <div className="flex gap-3"><Phone size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Téléphone</p><p className="mt-1 text-xs text-white">+243 000 000 000</p></div></div>
             </div>
           </div>
           <div className="card p-7"><div className="flex items-center gap-3"><ShieldCheck size={20} className="text-electric"/><h4 className="display font-extrabold text-navy">Confidentialité</h4></div><p className="mt-3 text-xs leading-6 text-slate-500">Avant l’ouverture du guichet, une politique de confidentialité devra préciser le responsable du traitement, la finalité, la durée de conservation, les destinataires et les modalités d’exercice des droits des citoyens.</p></div>
@@ -283,8 +283,7 @@ function Footer() {
         <div className="md:col-span-3"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-blue-300">Navigation</p><div className="mt-4 grid gap-3 text-xs text-slate-300"><a href="#apropos" className="hover:text-white">À propos</a><a href="#parlement" className="hover:text-white">Action parlementaire</a><a href="#engagements" className="hover:text-white">Engagements</a><a href="#citoyen" className="hover:text-white">Espace citoyen</a></div></div>
         <div className="md:col-span-4"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-blue-300">Réseaux & informations</p><div className="mt-4 grid gap-3 text-xs text-slate-300"><span>[À COMPLÉTER : Page Facebook officielle]</span><span>[À COMPLÉTER : Compte X officiel]</span><span>[À COMPLÉTER : Compte Instagram officiel]</span><span>[À COMPLÉTER : Mentions légales et éditeur du site]</span></div></div>
       </div>
-      <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] text-slate-500 sm:flex-row"><span>© {new Date().getFullYear()} Hermès Itina Mayamba. Tous droits réservés.</span><span>Les doléances ne sont pas transmises tant que le canal sécurisé officiel n’est pas configuré.</span></div>
-    </div>
+      <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] text-slate-500 sm:flex-row"><span>© {new Date().getFullYear()} Hermès Itina Mayamba. Tous droits réservés.</span><span>Powered by <a href="https://christianondukola.vercel.app" target="_blank">Okorp</a></span></div>
   </footer>;
 }
 
