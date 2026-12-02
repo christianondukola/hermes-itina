@@ -55,8 +55,8 @@ function Header() {
         </div>
         <button aria-label={open?"Fermer le menu":"Ouvrir le menu"} onClick={()=>setOpen(!open)} className="rounded-xl border border-slate-200 p-2 lg:hidden">{open?<X size={19}/>:<Menu size={19}/>}</button>
       </nav>
-      {open && <div className="glass container-shell mt-2 rounded-2xl p-3 text-center shadow-soft lg:hidden">
-        {links.map(([label,href])=><a onClick={()=>setOpen(false)} key={href} href={href} className="block rounded-xl px-4 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-blue-50">{label}</a>)}
+      {open && <div className="glass container-shell mt-2 rounded-2xl p-3 shadow-soft lg:hidden">
+        {links.map(([label,href])=><a onClick={()=>setOpen(false)} key={href} href={href} className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50">{label}</a>)}
         <a onClick={()=>setOpen(false)} href="#citoyen" className="btn-primary mt-2 w-full">Soumettre une doléance <ArrowUpRight size={15}/></a>
       </div>}
     </header>
@@ -64,10 +64,10 @@ function Header() {
 }
 
 function SectionHeading({kicker,title,body}:{kicker:string;title:string;body?:string}) {
-  return <motion.div {...reveal} className="mx-auto mb-12 max-w-2xl text-center md:mx-0 md:text-left">
+  return <motion.div {...reveal} className="mb-12 max-w-2xl">
     <p className="eyebrow mb-4">{kicker}</p>
     <h2 className="display text-3xl font-extrabold leading-[1.08] text-navy md:text-[44px]">{title}</h2>
-    {body && <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-600 md:mx-0">{body}</p>}
+    {body && <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600">{body}</p>}
   </motion.div>;
 }
 
@@ -114,12 +114,12 @@ function Hero() {
         </motion.div>
       </div>
       <div className="mt-20 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {stats.map((s,i)=><motion.div {...reveal} transition={{delay:i*.07}} key={s.label} className="card p-5 text-center md:p-6">
-          <div className="flex items-center justify-center gap-4"><span className="display text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{s.n}</span><s.icon size={18} className="text-electric"/></div>
-          <p className="mx-auto mt-3 max-w-[160px] text-[11px] font-semibold leading-5 text-slate-500">{s.label}</p>
+        {stats.map((s,i)=><motion.div {...reveal} transition={{delay:i*.07}} key={s.label} className="card p-5 md:p-6">
+          <div className="flex items-center justify-between"><span className="display text-3xl font-extrabold tracking-tight text-navy md:text-4xl">{s.n}</span><s.icon size={18} className="text-electric"/></div>
+          <p className="mt-3 max-w-[160px] text-[11px] font-semibold leading-5 text-slate-500">{s.label}</p>
         </motion.div>)}
       </div>
-      <p className="mt-3 text-center text-[10px] text-slate-400 lg:text-right">Données de mandat présentées selon les éléments documentés.</p>
+      <p className="mt-3 text-right text-[10px] text-slate-400">Données de mandat présentées selon les éléments documentés.</p>
     </div>
   </section>;
 }
@@ -134,16 +134,16 @@ function About() {
     <div className="container-shell">
       <SectionHeading kicker="À propos" title="Un parcours enraciné dans la Tshangu." body="De la formation économique à l’engagement public, son parcours s’inscrit dans les réalités des cinq communes de sa circonscription."/>
       <div className="grid gap-12 lg:grid-cols-12">
-        <motion.div {...reveal} className="text-center lg:col-span-5 lg:text-left">
+        <motion.div {...reveal} className="lg:col-span-5">
           <p className="display text-2xl font-bold leading-snug text-navy">« Né, ayant grandi et résidant dans la Tshangu, il connaît de l’intérieur les réalités quotidiennes de ses communes. »</p>
           <p className="mt-6 text-sm leading-8 text-slate-600">Économiste de formation, entrepreneur, conférencier, polyglotte et acteur social engagé, Hermès Itina Mayamba est député national de la République démocratique du Congo, élu de la circonscription de la Tshangu à Kinshasa.</p>
           <p className="mt-4 text-sm leading-8 text-slate-600">À l’Assemblée nationale, il siège au sein du regroupement parlementaire ACPG & Alliés et contribue aux travaux de la commission Écofin, notamment sur les questions budgétaires, économiques et de contrôle de l’action gouvernementale.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">{["Masina","Kimbanseke","Ndjili","Nsele","Maluku"].map(x=><span key={x} className="rounded-full bg-blue-50 px-3 py-2 text-[10px] font-bold text-blue-800">{x}</span>)}</div>
+          <div className="mt-8 flex flex-wrap gap-2">{["Masina","Kimbanseke","Ndjili","Nsele","Maluku"].map(x=><span key={x} className="rounded-full bg-blue-50 px-3 py-2 text-[10px] font-bold text-blue-800">{x}</span>)}</div>
         </motion.div>
         <div className="relative lg:col-span-7">
           <div className="absolute bottom-8 left-[19px] top-8 w-px bg-blue-100"/>
           <div className="space-y-4">
-            {milestones.map((m,i)=><motion.div {...reveal} key={m.title} className="relative flex gap-5 rounded-2xl text-left border border-slate-100 bg-paper p-5 md:p-6">
+            {milestones.map((m,i)=><motion.div {...reveal} key={m.title} className="relative flex gap-5 rounded-2xl border border-slate-100 bg-paper p-5 md:p-6">
               <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white"><m.icon size={18}/></div>
               <div><p className="eyebrow !text-[9px]">{m.tag}</p><h3 className="display mt-1 text-lg font-extrabold text-navy">{m.title}</h3><p className="mt-2 text-xs leading-6 text-slate-600">{m.desc}</p></div>
             </motion.div>)}
@@ -166,7 +166,7 @@ function Parliament() {
   return <section id="parlement" className="section-pad">
     <div className="container-shell">
       <SectionHeading kicker="Action parlementaire · 2024–2028" title="Le travail parlementaire, documenté." body="Deux propositions de loi et dix initiatives de contrôle de l’action gouvernementale sont présentées dans ce tableau de bord."/>
-      <div className="mb-8 flex flex-wrap items-center justify-center gap-4 text-center md:justify-between md:text-left">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div className="inline-flex rounded-full border border-slate-200 bg-white p-1">
           <button onClick={()=>setTab("laws")} className={`rounded-full px-5 py-3 text-xs font-bold transition ${tab==="laws"?"bg-navy text-white shadow":"text-slate-500 hover:text-navy"}`}>Propositions de loi <span className="ml-1 opacity-70">02</span></button>
           <button onClick={()=>setTab("oversight")} className={`rounded-full px-5 py-3 text-xs font-bold transition ${tab==="oversight"?"bg-navy text-white shadow":"text-slate-500 hover:text-navy"}`}>Contrôle de l’exécutif <span className="ml-1 opacity-70">10</span></button>
@@ -174,13 +174,13 @@ function Parliament() {
         <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-slate-400">Commission Écofin · ACPG & Alliés</span>
       </div>
       {tab==="laws" ? <motion.div key="laws" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} className="grid gap-4 md:grid-cols-2">
-        {laws.map(l=><article key={l.num} className="card group relative overflow-hidden p-7 text-center md:text-left transition hover:-translate-y-1 hover:shadow-soft md:p-9">
+        {laws.map(l=><article key={l.num} className="card group relative overflow-hidden p-7 transition hover:-translate-y-1 hover:shadow-soft md:p-9">
           <div className="absolute right-5 top-0 text-[86px] font-black leading-none text-slate-50">{l.num}</div>
-          <div className="relative"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-electric"><l.icon size={22}/></div>
+          <div className="relative"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-electric"><l.icon size={22}/></div>
             <p className="mt-7 text-[10px] font-bold uppercase tracking-[.15em] text-amber">{l.date}</p>
             <h3 className="display mt-2 text-2xl font-extrabold text-navy">{l.title}</h3>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-7 md:mx-0 text-slate-600">{l.desc}</p>
-            <div className="mt-7 flex items-center justify-center gap-2 text-[11px] md:justify-start font-bold text-electric">Initiative législative déposée <ArrowUpRight size={14}/></div>
+            <p className="mt-3 max-w-md text-sm leading-7 text-slate-600">{l.desc}</p>
+            <div className="mt-7 flex items-center gap-2 text-[11px] font-bold text-electric">Initiative législative déposée <ArrowUpRight size={14}/></div>
           </div>
         </article>)}
       </motion.div> : <motion.div key="oversight" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}}>
@@ -190,17 +190,17 @@ function Parliament() {
         </div>
         <div className="mb-3 flex items-center justify-between text-[10px] font-semibold text-slate-400"><span>{filtered.length} initiative(s) affichée(s)</span><span>Tri chronologique inversé · dates fournies</span></div>
         <div className="space-y-3">
-          {filtered.map((item,i)=><motion.article layout key={item.date+item.target} initial={{opacity:0}} animate={{opacity:1}} className="card grid gap-3 p-5 text-center md:grid-cols-[115px_1fr] md:text-left md:gap-6">
+          {filtered.map((item,i)=><motion.article layout key={item.date+item.target} initial={{opacity:0}} animate={{opacity:1}} className="card grid gap-3 p-5 md:grid-cols-[115px_1fr] md:gap-6">
             <div><span className="inline-flex rounded-lg bg-blue-50 px-3 py-2 text-[11px] font-extrabold text-electric">{item.date}</span></div>
-            <div><div className="flex flex-wrap items-center justify-center gap-2 md:justify-start"><span className="text-[9px] font-extrabold uppercase tracking-[.1em] text-amber">{item.type}</span><span className="h-1 w-1 rounded-full bg-slate-300"/><span className="text-[10px] font-semibold text-slate-500">{item.target}</span></div><p className="mt-2 text-sm font-semibold leading-6 text-navy">{item.subject}</p></div>
+            <div><div className="flex flex-wrap items-center gap-2"><span className="text-[9px] font-extrabold uppercase tracking-[.1em] text-amber">{item.type}</span><span className="h-1 w-1 rounded-full bg-slate-300"/><span className="text-[10px] font-semibold text-slate-500">{item.target}</span></div><p className="mt-2 text-sm font-semibold leading-6 text-navy">{item.subject}</p></div>
           </motion.article>)}
           {filtered.length===0 && <div className="card p-10 text-center text-sm text-slate-500">Aucune initiative ne correspond à cette recherche.</div>}
         </div>
       </motion.div>}
-      <div className="mt-12 overflow-hidden rounded-[26px] bg-navy p-7 text-center text-white md:p-10 md:text-left">
+      <div className="mt-12 overflow-hidden rounded-[26px] bg-navy p-7 text-white md:p-10">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <div><p className="eyebrow !text-blue-300">Focus · Tshangu & Kinshasa</p><h3 className="display mt-3 text-2xl font-extrabold md:text-3xl">Suivre les infrastructures de proximité.</h3><p className="mt-3 max-w-2xl text-xs leading-7 text-slate-300">Suivi des travaux routiers et de drainage, notamment sur les axes Kulumba, Mokali, Ndjoko et les voiries secondaires. Le contrôle parlementaire porte également sur l’implantation des stations-services près des habitations.</p></div>
-          <div className="flex flex-wrap justify-center gap-2 md:max-w-[220px] md:justify-start">{["Kulumba","Mokali","Ndjoko","Voiries secondaires"].map(x=><span key={x} className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[10px] font-semibold text-blue-100">{x}</span>)}</div>
+          <div className="flex flex-wrap gap-2 md:max-w-[220px]">{["Kulumba","Mokali","Ndjoko","Voiries secondaires"].map(x=><span key={x} className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[10px] font-semibold text-blue-100">{x}</span>)}</div>
         </div>
       </div>
     </div>
@@ -212,16 +212,16 @@ function Engagements() {
     <div className="container-shell">
       <SectionHeading kicker="Engagements sur le terrain" title="Agir au-delà de l’hémicycle." body="L’engagement éducatif, social et entrepreneurial se déploie à travers des structures et initiatives présentées ici selon les informations disponibles."/>
       <div className="grid gap-4 lg:grid-cols-12">
-        <motion.article {...reveal} className="group relative overflow-hidden rounded-[26px] bg-navy p-8 text-center text-white lg:col-span-7 lg:p-10">
+        <motion.article {...reveal} className="group relative overflow-hidden rounded-[26px] bg-navy p-8 text-white lg:col-span-7 lg:p-10">
           <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full border-[35px] border-white/5 transition-transform duration-700 group-hover:scale-110"/>
-          <div className="relative"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-blue-200"><GraduationCap size={23}/></div><p className="mt-8 text-[10px] font-bold uppercase tracking-[.18em] text-blue-300">Éducation · AAE</p><h3 className="display mt-2 text-3xl font-extrabold md:text-4xl">American Academy of Excellence</h3><p className="mt-4 max-w-lg text-sm leading-7 text-slate-300">Réseau d’établissements scolaires orienté vers la formation intégrale et le bilinguisme, implanté notamment à Bibwa dans la Tshangu. Le programme comprend l’octroi de bourses scolaires aux enfants issus de familles vulnérables.</p><div className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start"><span className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-semibold">Bilinguisme</span><span className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-semibold">Formation intégrale</span><span className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-semibold">Bourses scolaires</span></div></div>
+          <div className="relative"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-blue-200"><GraduationCap size={23}/></div><p className="mt-8 text-[10px] font-bold uppercase tracking-[.18em] text-blue-300">Éducation · AAE</p><h3 className="display mt-2 text-3xl font-extrabold md:text-4xl">American Academy of Excellence</h3><p className="mt-4 max-w-lg text-sm leading-7 text-slate-300">Réseau d’établissements scolaires orienté vers la formation intégrale et le bilinguisme, implanté notamment à Bibwa dans la Tshangu. Le programme comprend l’octroi de bourses scolaires aux enfants issus de familles vulnérables.</p><div className="mt-8 flex flex-wrap gap-2"><span className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-semibold">Bilinguisme</span><span className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-semibold">Formation intégrale</span><span className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-semibold">Bourses scolaires</span></div></div>
         </motion.article>
-        <motion.article {...reveal} className="card group p-8 text-center transition hover:-translate-y-1 hover:shadow-soft lg:col-span-5 lg:text-left">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber"><HandHeart size={23}/></div><p className="eyebrow mt-8 !text-amber">Action sociale · BCP</p><h3 className="display mt-2 text-2xl font-extrabold text-navy">Break the Chain of Poverty</h3><p className="mt-4 text-sm leading-7 text-slate-600">Association et Orphelinat BCP engagés dans l’accompagnement social et l’autonomisation des orphelins, des veuves, des jeunes et des ménages défavorisés.</p><div className="mt-7 flex items-center justify-center gap-2 text-xs font-bold text-navy"><Users size={16} className="text-amber"/> Orphelinat BCP</div>
+        <motion.article {...reveal} className="card group p-8 transition hover:-translate-y-1 hover:shadow-soft lg:col-span-5">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber"><HandHeart size={23}/></div><p className="eyebrow mt-8 !text-amber">Action sociale · BCP</p><h3 className="display mt-2 text-2xl font-extrabold text-navy">Break the Chain of Poverty</h3><p className="mt-4 text-sm leading-7 text-slate-600">Association et Orphelinat BCP engagés dans l’accompagnement social et l’autonomisation des orphelins, des veuves, des jeunes et des ménages défavorisés.</p><div className="mt-7 flex items-center gap-2 text-xs font-bold text-navy"><Users size={16} className="text-amber"/> Orphelinat BCP</div>
         </motion.article>
-        <motion.article {...reveal} className="card group flex flex-col justify-between p-8 text-center transition hover:-translate-y-1 hover:shadow-soft lg:col-span-12 lg:flex-row lg:items-center lg:gap-10">
-          <div className="mx-auto max-w-2xl md:mx-0"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-electric"><BriefcaseBusiness size={22}/></div><p className="eyebrow mt-7">Entrepreneuriat · Jeunesse</p><h3 className="display mt-2 text-2xl font-extrabold text-navy">DRCEO & Real Estate Solution</h3><p className="mt-3 text-sm leading-7 text-slate-600">À travers Democratic Republic of Congo Entreprise Opportunity (DRCEO) et Real Estate Solution (RES), il anime des conférences et programmes dédiés à l’insertion professionnelle et à la création d’entreprises par les jeunes.</p></div>
-          <div className="mt-7 flex shrink-0 justify-center gap-3 lg:mt-0"><span className="rounded-2xl bg-paper px-5 py-4 text-xs font-extrabold text-navy">DRCEO</span><span className="rounded-2xl bg-paper px-5 py-4 text-xs font-extrabold text-navy">RES</span></div>
+        <motion.article {...reveal} className="card group flex flex-col justify-between p-8 transition hover:-translate-y-1 hover:shadow-soft lg:col-span-12 lg:flex-row lg:items-center lg:gap-10">
+          <div className="max-w-2xl"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-electric"><BriefcaseBusiness size={22}/></div><p className="eyebrow mt-7">Entrepreneuriat · Jeunesse</p><h3 className="display mt-2 text-2xl font-extrabold text-navy">DRCEO & Real Estate Solution</h3><p className="mt-3 text-sm leading-7 text-slate-600">À travers Democratic Republic of Congo Entreprise Opportunity (DRCEO) et Real Estate Solution (RES), il anime des conférences et programmes dédiés à l’insertion professionnelle et à la création d’entreprises par les jeunes.</p></div>
+          <div className="mt-7 flex shrink-0 gap-3 lg:mt-0"><span className="rounded-2xl bg-paper px-5 py-4 text-xs font-extrabold text-navy">DRCEO</span><span className="rounded-2xl bg-paper px-5 py-4 text-xs font-extrabold text-navy">RES</span></div>
         </motion.article>
       </div>
     </div>
@@ -245,8 +245,8 @@ function Citizen() {
     <div className="container-shell">
       <SectionHeading kicker="Espace citoyen · Tshangu" title="Votre préoccupation mérite d’être entendue." body="Ce guichet permet de préparer une doléance locale. Les coordonnées officielles et le système sécurisé de transmission devront être renseignés avant la mise en production."/>
       <div className="grid gap-6 lg:grid-cols-12">
-        <motion.div {...reveal} className="rounded-[26px] bg-white p-6 text-center shadow-soft md:p-9 md:text-left lg:col-span-7">
-          <div className="mb-7 flex items-center justify-center gap-3 md:justify-start"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-electric"><FileText size={19}/></div><div><h3 className="display text-xl font-extrabold text-navy">Soumettre une doléance</h3><p className="mt-1 text-[10px] text-slate-400">Les champs marqués * sont obligatoires</p></div></div>
+        <motion.div {...reveal} className="rounded-[26px] bg-white p-6 shadow-soft md:p-9 lg:col-span-7">
+          <div className="mb-7 flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-electric"><FileText size={19}/></div><div><h3 className="display text-xl font-extrabold text-navy">Soumettre une doléance</h3><p className="mt-1 text-[10px] text-slate-400">Les champs marqués * sont obligatoires</p></div></div>
           <form onSubmit={submit} className="space-y-5">
             <div><label className="mb-2 block text-xs font-bold text-slate-700">Nom et prénom (facultatif)</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="Votre nom" className="w-full rounded-xl border border-slate-200 bg-paper px-4 py-3 text-sm"/></div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -255,20 +255,20 @@ function Citizen() {
             </div>
             <div><label className="mb-2 block text-xs font-bold text-slate-700">Votre message *</label><textarea value={message} onChange={e=>setMessage(e.target.value)} rows={5} placeholder="Décrivez le problème, sa localisation et ses conséquences..." className="w-full resize-y rounded-xl border border-slate-200 bg-paper px-4 py-3 text-sm leading-6"/></div>
             {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-xs font-semibold text-red-700">{error}</p>}
-            {notice && <p role="status" className="flex justify-center gap-2 rounded-xl bg-amber-50 md:justify-start p-3 text-xs leading-5 text-amber-900"><CheckCircle2 size={17} className="mt-0.5 shrink-0"/>{notice}</p>}
-            <button type="submit" className="btn-primary mx-auto w-full justify-center sm:mx-0 sm:w-auto">Valider ma doléance <ArrowRight size={15}/></button>
+            {notice && <p role="status" className="flex gap-2 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900"><CheckCircle2 size={17} className="mt-0.5 shrink-0"/>{notice}</p>}
+            <button type="submit" className="btn-primary w-full sm:w-auto">Valider ma doléance <ArrowRight size={15}/></button>
             <p className="text-[10px] leading-5 text-slate-400">Ne transmettez pas de données personnelles sensibles ou de documents confidentiels dans ce formulaire de démonstration.</p>
           </form>
         </motion.div>
         <motion.aside {...reveal} className="flex flex-col gap-4 lg:col-span-5">
-          <div className="rounded-[26px] bg-navy p-7 text-center text-white md:p-8 md:text-left"><p className="eyebrow !text-blue-300">Permanence parlementaire</p><h3 className="display mt-3 text-2xl font-extrabold">Restons en contact.</h3><p className="mt-3 text-xs leading-6 text-slate-300">Les coordonnées ci-dessous sont à compléter avec les canaux officiels validés.</p>
+          <div className="rounded-[26px] bg-navy p-7 text-white md:p-8"><p className="eyebrow !text-blue-300">Permanence parlementaire</p><h3 className="display mt-3 text-2xl font-extrabold">Restons en contact.</h3><p className="mt-3 text-xs leading-6 text-slate-300">Les coordonnées ci-dessous sont à compléter avec les canaux officiels validés.</p>
             <div className="mt-8 space-y-5">
-              <div className="flex justify-center gap-3 text-left md:justify-start"><MapPin size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Adresse</p><p className="mt-1 text-xs leading-5 text-white">[À COMPLÉTER : Adresse physique de la permanence parlementaire]</p></div></div>
-              <div className="flex justify-center gap-3 text-left md:justify-start"><Mail size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Email</p><p className="mt-1 text-xs text-white">[À COMPLÉTER : Email officiel]</p></div></div>
-              <div className="flex justify-center gap-3 text-left md:justify-start"><Phone size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Téléphone</p><p className="mt-1 text-xs text-white">[À COMPLÉTER : Téléphone]</p></div></div>
+              <div className="flex gap-3"><MapPin size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Adresse</p><p className="mt-1 text-xs leading-5 text-white">[À COMPLÉTER : Adresse physique de la permanence parlementaire]</p></div></div>
+              <div className="flex gap-3"><Mail size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Email</p><p className="mt-1 text-xs text-white">[À COMPLÉTER : Email officiel]</p></div></div>
+              <div className="flex gap-3"><Phone size={17} className="mt-0.5 text-blue-300"/><div><p className="text-[10px] font-bold uppercase tracking-wider text-blue-200">Téléphone</p><p className="mt-1 text-xs text-white">[À COMPLÉTER : Téléphone]</p></div></div>
             </div>
           </div>
-          <div className="card p-7 text-center md:text-left"><div className="flex items-center justify-center gap-3 md:justify-start"><ShieldCheck size={20} className="text-electric"/><h4 className="display font-extrabold text-navy">Confidentialité</h4></div><p className="mt-3 text-xs leading-6 text-slate-500">Avant l’ouverture du guichet, une politique de confidentialité devra préciser le responsable du traitement, la finalité, la durée de conservation, les destinataires et les modalités d’exercice des droits des citoyens.</p></div>
+          <div className="card p-7"><div className="flex items-center gap-3"><ShieldCheck size={20} className="text-electric"/><h4 className="display font-extrabold text-navy">Confidentialité</h4></div><p className="mt-3 text-xs leading-6 text-slate-500">Avant l’ouverture du guichet, une politique de confidentialité devra préciser le responsable du traitement, la finalité, la durée de conservation, les destinataires et les modalités d’exercice des droits des citoyens.</p></div>
         </motion.aside>
       </div>
     </div>
@@ -276,14 +276,14 @@ function Citizen() {
 }
 
 function Footer() {
-  return <footer className="bg-[#071321] pb-8 pt-14 text-center text-white md:text-left">
+  return <footer className="bg-[#071321] pb-8 pt-14 text-white">
     <div className="container-shell">
       <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
         <div className="md:col-span-5"><a href="#accueil" className="display text-lg font-extrabold tracking-tight">HERMÈS ITINA MAYAMBA</a><p className="mt-2 text-[10px] font-semibold uppercase tracking-[.14em] text-blue-300">Député national · Circonscription de la Tshangu</p><p className="mt-5 max-w-sm text-xs leading-6 text-slate-400">Assemblée nationale · République démocratique du Congo<br/>Législature 2024–2028</p></div>
         <div className="md:col-span-3"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-blue-300">Navigation</p><div className="mt-4 grid gap-3 text-xs text-slate-300"><a href="#apropos" className="hover:text-white">À propos</a><a href="#parlement" className="hover:text-white">Action parlementaire</a><a href="#engagements" className="hover:text-white">Engagements</a><a href="#citoyen" className="hover:text-white">Espace citoyen</a></div></div>
         <div className="md:col-span-4"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-blue-300">Réseaux & informations</p><div className="mt-4 grid gap-3 text-xs text-slate-300"><span>[À COMPLÉTER : Page Facebook officielle]</span><span>[À COMPLÉTER : Compte X officiel]</span><span>[À COMPLÉTER : Compte Instagram officiel]</span><span>[À COMPLÉTER : Mentions légales et éditeur du site]</span></div></div>
       </div>
-      <div className="flex flex-col items-center justify-between gap-3 pt-6 text-center text-[10px] text-slate-500 sm:flex-row md:items-start md:text-left"><span>© {new Date().getFullYear()} Hermès Itina Mayamba. Tous droits réservés.</span><span>Les doléances ne sont pas transmises tant que le canal sécurisé officiel n’est pas configuré.</span></div>
+      <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] text-slate-500 sm:flex-row"><span>© {new Date().getFullYear()} Hermès Itina Mayamba. Tous droits réservés.</span><span>Les doléances ne sont pas transmises tant que le canal sécurisé officiel n’est pas configuré.</span></div>
     </div>
   </footer>;
 }
