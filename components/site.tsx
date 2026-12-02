@@ -284,7 +284,8 @@ function Footer() {
         <div className="md:col-span-4"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-blue-300">Réseaux & informations</p><div className="mt-4 grid gap-3 text-xs text-slate-300"><span>Page Facebook officielle</span><span>Compte X officiel</span><span>Compte Instagram officiel</span><span>Mentions légales et éditeur du site</span></div></div>
       </div>
       <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] text-slate-500 sm:flex-row"><span>© {new Date().getFullYear()} Hermès Itina Mayamba. Tous droits réservés.</span><span>Powered by <a href="https://christianondukola.vercel.app" target="_blank">Okorp</a></span></div>
-  </footer>
+    </div>
+    </footer>
 }
 
 export default function Site() {
